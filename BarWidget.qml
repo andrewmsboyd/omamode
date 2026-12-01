@@ -54,6 +54,8 @@ BarWidget {
 
   onServiceChanged: pushConfigToService()
   onSettingsChanged: pushConfigToService()
+  // Re-list on every open so themes installed after shell start show up.
+  onPopupOpenChanged: if (popupOpen) refreshThemeList()
   Component.onCompleted: {
     pushConfigToService()
     refreshThemeList()
